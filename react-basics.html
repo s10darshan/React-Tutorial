@@ -18,9 +18,20 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        const text = <p>My name is Darshan</p>
+        const socks = <p>Cotton socks</p>;
+        const price = <p>Price: $10</p>;
+        const addToCart = <button>Add to Cart</button>;
+        const item = (
+            /* <>...</> are called React Fragements */
+            <div>
+                <>  {socks}
+                    {price}
+                    {addToCart}
+                </>
+            </div>
+        );
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(text);
+        ReactDOM.createRoot(container).render(item);
 
     </script>
   </body>
