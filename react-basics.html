@@ -13,10 +13,28 @@
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
 
+    <!-- Loads 'babel' external library
+        'babel' is a js compiler: converts other lang. into js.
+        importance: we use jsx(js xml) when writing React code; jsx allows
+        us to write HTML directly in our js code; babel compiles jsx 
+        into js
+    -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-      const container = document.querySelector('.js-container');
-      ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Course');
+        const button = <button>Click Me!</button>
+        const para = <button>Hi! I am Darshan, and I like reading books.</button>
+        const div = (
+            // we can insert js code directly into jsx code
+            <div>
+                <button>Click Me!</button>
+                <p>Hi! I am Darshan, and I like reading books. 
+                    I have read {1+1} books past month 
+                </p>
+            </div>
+        );
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(div);
+
     </script>
   </body>
 </html>
