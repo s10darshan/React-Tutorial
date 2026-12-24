@@ -6,9 +6,12 @@
   <body>
     <div class="js-container"></div>
 
+    <!--                External Libraries               -->
+                    
     <!-- Loads the react external library: React and ReactDOM(for building websites) -->
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
 
     <!-- Loads 'babel' external library
         'babel' is a js compiler: converts other lang. into js.
@@ -23,11 +26,10 @@
         const productCost = tShirtPrice*2 + socksPrice;
         const shippingCost = 5;
 
-        console.log(`Two T-shirts for $8 each,
-        and a cotton sock for $10 prices at: ${tShirtPrice*2 + socksPrice}`);
+        const currentDate = dayjs().format('MMMM D ');
+        console.log(`${currentDate}`);
 
         const item = (
-            /* <>...</> are called React Fragements */
             <div>
                 <p>Cotton socks</p>
                 <p>Price: $10</p>
