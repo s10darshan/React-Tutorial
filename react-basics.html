@@ -19,14 +19,25 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
         const socks = <p>Cotton socks</p>;
-        const price = <p>Price: $10</p>;
+        const socksPriceText = <p>Price: $10</p>;
+        const socksPrice = 10;
+
+        const tShirt = <p>T-Shirt</p>;
+        const tShirtPriceText = <p>Price: $8</p>;
+        const tShirtPrice = 8;
+
         const addToCart = <button>Add to Cart</button>;
+        const productCost = socksPrice + tShirtPrice;
+
+        console.log(`Two T-shirts for $8 each,
+        and a cotton sock for $10 prices at: ${tShirtPrice*2 + socksPrice}`);
+
         const item = (
             /* <>...</> are called React Fragements */
             <div>
-                <>  {socks}
-                    {price}
-                    {addToCart}
+                <>  {socks} 
+                    {socksPriceText} 
+                    {addToCart} 
                 </>
             </div>
         );
