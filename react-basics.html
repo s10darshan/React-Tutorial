@@ -27,7 +27,7 @@
         const tShirtPrice = 8;
 
         const addToCart = <button>Add to Cart</button>;
-        const productCost = socksPrice + tShirtPrice;
+        const productCost = tShirtPrice*2 + socksPrice;
 
         console.log(`Two T-shirts for $8 each,
         and a cotton sock for $10 prices at: ${tShirtPrice*2 + socksPrice}`);
@@ -38,6 +38,7 @@
                 <>  {socks} 
                     {socksPriceText} 
                     {addToCart} 
+                    <p>Product cost: ${productCost}</p>
                 </>
             </div>
         );
