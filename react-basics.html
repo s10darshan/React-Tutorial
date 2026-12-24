@@ -18,16 +18,10 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        const socks = <p>Cotton socks</p>;
-        const socksPriceText = <p>Price: $10</p>;
         const socksPrice = 10;
-
-        const tShirt = <p>T-Shirt</p>;
-        const tShirtPriceText = <p>Price: $8</p>;
         const tShirtPrice = 8;
-
-        const addToCart = <button>Add to Cart</button>;
         const productCost = tShirtPrice*2 + socksPrice;
+        const shippingCost = 5;
 
         console.log(`Two T-shirts for $8 each,
         and a cotton sock for $10 prices at: ${tShirtPrice*2 + socksPrice}`);
@@ -35,11 +29,13 @@
         const item = (
             /* <>...</> are called React Fragements */
             <div>
-                <>  {socks} 
-                    {socksPriceText} 
-                    {addToCart} 
-                    <p>Product cost: ${productCost}</p>
-                </>
+                <p>Cotton socks</p>
+                <p>Price: $10</p>
+                <button>Add to Cart</button>
+                <p> Product cost: ${productCost}</p>
+                <p>   Shipping cost: ${shippingCost} </p>
+                <p>   Total cost: ${productCost + shippingCost} </p>
+                <button>Place your order</button>
             </div>
         );
         const container = document.querySelector('.js-container');
