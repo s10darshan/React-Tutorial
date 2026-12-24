@@ -6,9 +6,6 @@
   <body>
     <div class="js-container"></div>
 
-    <!-- An example external library -->
-    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
-
     <!-- Loads the react external library: React and ReactDOM(for building websites) -->
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
@@ -21,19 +18,9 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        const button = <button>Click Me!</button>
-        const para = <button>Hi! I am Darshan, and I like reading books.</button>
-        const div = (
-            // we can insert js code directly into jsx code
-            <div>
-                <button>Click Me!</button>
-                <p>Hi! I am Darshan, and I like reading books. 
-                    I have read {1+1} books past month 
-                </p>
-            </div>
-        );
+        const button = <button>Good job!</button>
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(div);
+        ReactDOM.createRoot(container).render(button);
 
     </script>
   </body>
