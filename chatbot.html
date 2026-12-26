@@ -58,7 +58,10 @@
 		}
 
 		function ChatMessages(){
-				const chatMessages = [
+			/*	STATE = data connected to the HTML
+					syntax: React.useState(<array>)--><array> : initial value
+			*/
+			const messages = React.useState([
 				{
 					message: 'Hello, Chatbot.',
 					sender: 'user',
@@ -78,29 +81,56 @@
 					message: '[Rolled a die] you got 6.',
 					sender: 'bot',
 					id: 'id4'
-				}
-			
-			];
-
-			return (
-				<>
-					{
-						chatMessages.map((chatMessage)=>{
-							return (
-								<ChatMessage
-									message = {chatMessage.message}
-									sender = {chatMessage.sender}
-									key = {chatMessage.id}
-								/>
-							);
-						})
-					}
-				</>
+				}]
 			);
+		
+			/* WE MUST NOT UPDATE DATA DIRECTLY:
+					WE MUST ALWAYS COPY THE DATA, AND THEN MODIFY THE DATA
+			*/
+
+			// `useState()` RETURNS:
+			// 1.the current data
+			const chatMessages = messages[0];
+
+			// 2. an updater function: React will regenerate the HTML
+			// convention: camelCase; "set" + name of the "current data"
+			const setChatMessages = messages[1];
+			// NOT a React component
+			function sendMessage(){
+				// `...` -> spread operator: copies and spreads the array
+				setChatMessages([
+						...chatMessages,
+						{
+							message: 'test_message',
+							sender: 'user',
+							id: crypto.randomUUID()
+						}
+				]);
+			}
+
+		return (
+			// chatMessages.map() returns an array of mapped array.values
+			// events must always be in camelCase--syntax: <event>(<event_handler>)
+			<>
+			
+				<button onClick={sendMessage}>Send message</button>
+				{
+					chatMessages.map((chatMessage)=>{
+						return (
+							<ChatMessage
+								message = {chatMessage.message}
+								sender = {chatMessage.sender}
+								key = {chatMessage.id}
+							/>
+						);
+					})
+				}
+			</>
+		);
 		
 		}
 
-
+		// MAIN APP
 		function App(){
 		
 			return (
@@ -110,6 +140,8 @@
 				</>
 			);
 		}
+
+		// rendering the App()
 		const container = document.querySelector('.js-container');
 		const root = ReactDOM.createRoot(container);
 		root.render(<App />);
