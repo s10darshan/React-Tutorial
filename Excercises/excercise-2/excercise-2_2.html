@@ -41,12 +41,12 @@
         return (
           <>
           <p>{product}</p>
-          {!discountPrice && <p>Price: {price}</p>}
-          {discountPrice && 
+          {discountPrice?  
             <>
             <p><del>Price: {price}</del></p>
             <p>Discount Price: {discountPrice} </p>
-            </>
+            </> :
+            <p>Price: {price}</p>
           }
           <button>Add to Cart</button>
 
