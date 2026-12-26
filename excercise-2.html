@@ -22,14 +22,22 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
          function App(){
-			return (
-				<>
-					<p>Hello, welcome to my website</p>
-					<button>Login</button>
-					<button>Sign Up</button>
-				</>
-			);
-		}
+          return (
+            <>
+              <p>Hello, welcome to my website</p>
+              
+              <div>
+                <input type="text" placeholder="Enter e-mail"/>
+              </div>
+
+              <div>
+                <input type="password" placeholder="Enter Password"/>
+              </div>
+              <button>Login</button>
+              <button>Sign Up</button>
+            </>
+          );
+        }
 
 		const container = document.querySelector('.js-container');
 		const root = ReactDOM.createRoot(container);
