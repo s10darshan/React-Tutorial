@@ -22,14 +22,34 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
       function ProductDetails({product, price, discountPrice}){
-        return (
+        // One way to do it
+       /*  return (
           <>
             <p>{product}</p>
-            <p>Price: {price}</p>
-            {discountPrice && 
-              <p>Discount: {discountPrice}</p>
+            {(discountPrice && (
+                <>
+                  <p><del>Price: {price} </del></p>
+                  <p>Discount Price: {discountPrice}</p>
+                </>
+              )) || <p>Price: {price}</p>
             }
             <button>Add to Cart</button>
+            </>
+            ); */
+        
+        // much better way to do it--cleaner, easier to understand code
+        return (
+          <>
+          <p>{product}</p>
+          {!discountPrice && <p>Price: {price}</p>}
+          {discountPrice && 
+            <>
+            <p><del>Price: {price}</del></p>
+            <p>Discount Price: {discountPrice} </p>
+            </>
+          }
+          <button>Add to Cart</button>
+
           </>
         );
       }
