@@ -77,21 +77,20 @@
 				}
 			
 			];
-
-			// converting each chat-message object into chat-message component
-			const chatMessageComponents = chatMessages.map((chatMessage)=>{
-				return (
-					<ChatMessage 
-						message = {chatMessage.message}
-						sender = {chatMessage.sender}
-					/>
-				);
-			});
 		
 			return (
 				<>
 					<ChatInput />
-					{chatMessageComponents}
+					{
+						chatMessages.map((chatMessage)=>{
+							return (
+								<ChatMessage 
+									message = {chatMessage.message}
+									sender = {chatMessage.sender}
+								/>
+							);
+						})
+					}
 				</>
 			);
 		}
