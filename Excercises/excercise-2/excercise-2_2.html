@@ -21,11 +21,14 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-      function ProductDetails({product, price}){
+      function ProductDetails({product, price, discountPrice}){
         return (
           <>
             <p>{product}</p>
-            <p>{price}</p>
+            <p>Price: {price}</p>
+            {discountPrice && 
+              <p>Discount: {discountPrice}</p>
+            }
             <button>Add to Cart</button>
           </>
         );
@@ -34,7 +37,7 @@
       function App(){
         return (
           <>
-            <ProductDetails product="Cotton socks" price="$10.90"/>
+            <ProductDetails product="Cotton socks" price="$10.90" discountPrice="$5.45"/>
             <ProductDetails product="Tennis balls" price="$6.00"/>
             <ProductDetails product="Plain T-Shirt" price="$7.99"/>
           </>
