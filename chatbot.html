@@ -57,40 +57,56 @@
 				
 		}
 
-		function App(){
-			const chatMessages = [
+		function ChatMessages(){
+				const chatMessages = [
 				{
 					message: 'Hello, Chatbot.',
-					sender: 'user'
+					sender: 'user',
+					id: 'id1'
 				},
 				{
 					message: 'Hello, Darshan, how can I help you?',
-					sender: 'bot'
+					sender: 'bot',
+					id: 'id2'
 				},
 				{
 					message: 'Roll a die.',
-					sender: 'user'
+					sender: 'user',
+					id: 'id3'
 				},
 				{
 					message: '[Rolled a die] you got 6.',
-					sender: 'bot'
+					sender: 'bot',
+					id: 'id4'
 				}
 			
 			];
-		
+
 			return (
 				<>
-					<ChatInput />
 					{
 						chatMessages.map((chatMessage)=>{
 							return (
-								<ChatMessage 
+								<ChatMessage
 									message = {chatMessage.message}
 									sender = {chatMessage.sender}
+									key = {chatMessage.id}
 								/>
 							);
 						})
 					}
+				</>
+			);
+		
+		}
+
+
+		function App(){
+		
+			return (
+				<>
+					<ChatInput />
+					<ChatMessages />
 				</>
 			);
 		}
