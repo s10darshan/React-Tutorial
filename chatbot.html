@@ -27,51 +27,63 @@
 			/* returns an input section to type in the message to be sent. */
 			return (
 				<>
-					<input type="text" placeholder="Send a message to the chatbot" size="80"></input>
+					<input
+						placeholder="Send a message to the chatbot"
+						size="80"
+					/>
 					<button>Send</button>
 				</>
 			);
 		}
 
-		function ChatUser(props){
+		function ChatUser({sender, message}){ // this is called destructuring.
 			/* returns the message sent by user to the webpage */
-			const message = props.message;
-			const sender = props.sender;
 
-			/* is the sender is the "user", display the user-logo */
-			if (sender === "user"){
-				return (
-					<div>
-						{message}
-						<img src="images/azure-users-icon.jpeg" width="50"/>
-					</div>
-				);
-			}
-
-			/* if the sender is the "bot", display the chatbot-logo */
+			const robotLogo = <img src="images/chatbot-purple-logo.avif" width="50"/>;
+			const userLogo = <img src="images/azure-users-icon.jpeg" width="50" />;
+			/*  `&&` is called the guard operator.
+				`userLogo` and `robotLogo` are always `true`. 
+				if cond_1 == `true` -> apply the second condition(the logo),
+				else -> 
+			*/
 			return (
 				<div>
+					{sender === "bot" && robotLogo}
 					{message}
-					<img src="images/chatbot-purple-logo.avif" width="50" />	
+					{sender === "user" && userLogo}	
 				</div>
 
 			);
 				
 		}
 
-		const app = (
-			<>
-				<ChatInput />
-				<ChatUser message="Hello, Chatbot." sender="user"/>
-				<ChatUser message="Hello, Darshan, how can I help you?" sender="bot"/>
-				<ChatUser message="Roll a die." sender="user"/>
-				<ChatUser message="[Rolled a die] you got 6." sender="bot"/>
-			</>
-		);
+		function App(){
+			return (
+				<>
+					<ChatInput />
+					<ChatUser 
+						message="Hello, Chatbot."
+						sender="user"
+					/>
+					<ChatUser 
+							message="Hello, Darshan, how can I help you?"
+							sender="bot"
+					/>
+					<ChatUser 
+						message="Roll a die."
+						sender="user"
+					/>
 
+					<ChatUser 
+						message="[Rolled a die] you got 6."
+						sender="bot"
+					/>
+				</>
+			);
+		}
 		const container = document.querySelector('.js-container');
 		const root = ReactDOM.createRoot(container);
-		root.render(app);
+		root.render(<App />);
     </script>
   </body>
 </html>
