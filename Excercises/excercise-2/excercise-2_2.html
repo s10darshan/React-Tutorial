@@ -21,34 +21,23 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-      function ProductDetails({product, price, discountPrice}){
-        // One way to do it
-       /*  return (
-          <>
-            <p>{product}</p>
-            {(discountPrice && (
-                <>
-                  <p><del>Price: {price} </del></p>
-                  <p>Discount Price: {discountPrice}</p>
-                </>
-              )) || <p>Price: {price}</p>
-            }
-            <button>Add to Cart</button>
-            </>
-            ); */
-        
-        // much better way to do it--cleaner, easier to understand code
+      function ProductDetails({product, price, 
+        discountPrice, image}){
         return (
           <>
-          <p>{product}</p>
-          {discountPrice?  
-            <>
-            <p><del>Price: {price}</del></p>
-            <p>Discount Price: {discountPrice} </p>
-            </> :
-            <p>Price: {price}</p>
-          }
-          <button>Add to Cart</button>
+            <p><img src={`../../images/${image}`} width="120" /></p>
+            <p>{product}</p>
+            {
+              discountPrice?  
+              (
+                <>
+                  <p><del>Price: {price}</del></p>
+                  <p>Discount Price: {discountPrice} </p>
+                </>
+              ):
+              (<p>Price: {price}</p>)
+            }
+            <button>Add to Cart</button>
 
           </>
         );
@@ -57,9 +46,19 @@
       function App(){
         return (
           <>
-            <ProductDetails product="Cotton socks" price="$10.90" discountPrice="$5.45"/>
-            <ProductDetails product="Tennis balls" price="$6.00"/>
-            <ProductDetails product="Plain T-Shirt" price="$7.99"/>
+            <ProductDetails product="Cotton socks" 
+              price="$10.90" 
+              discountPrice="$5.45"
+              image="cotton-socks.png"  
+            />
+            <ProductDetails product="Tennis balls" 
+              price="$6.00"
+              image="tennis-balls.png"  
+            />
+            <ProductDetails product="Plain T-Shirt" 
+              price="$7.99"
+              image="plain-t-shirt.png"  
+            />
           </>
         );
       }
