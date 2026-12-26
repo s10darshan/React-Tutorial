@@ -36,7 +36,7 @@
 			);
 		}
 
-		function ChatUser({sender, message}){ // this is called destructuring.
+		function ChatMessage({sender, message}){ // this is called destructuring.
 			/* returns the message sent by user to the webpage */
 
 			const robotLogo = <img src="images/chatbot-purple-logo.avif" width="50"/>;
@@ -58,27 +58,41 @@
 		}
 
 		function App(){
+			const chatMessages = [
+				{
+					message: 'Hello, Chatbot.',
+					sender: 'user'
+				},
+				{
+					message: 'Hello, Darshan, how can I help you?',
+					sender: 'bot'
+				},
+				{
+					message: 'Roll a die.',
+					sender: 'user'
+				},
+				{
+					message: '[Rolled a die] you got 6.',
+					sender: 'bot'
+				}
+			
+			];
+
+			// converting each chat-message object into chat-message component
+			const chatMessageComponents = chatMessages.map((chatMessage)=>{
+				return (
+					<ChatMessage 
+						message = {chatMessage.message}
+						sender = {chatMessage.sender}
+					/>
+				);
+			});
+		
 			return (
 				<>
 					<ChatInput />
-					<ChatUser 
-						message="Hello, Chatbot."
-						sender="user"
-					/>
-					<ChatUser 
-							message="Hello, Darshan, how can I help you?"
-							sender="bot"
-					/>
-					<ChatUser 
-						message="Roll a die."
-						sender="user"
-					/>
-
-					<ChatUser 
-						message="[Rolled a die] you got 6."
-						sender="bot"
-					/>
-				</>	
+					{chatMessageComponents}
+				</>
 			);
 		}
 		const container = document.querySelector('.js-container');
