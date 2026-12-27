@@ -26,25 +26,41 @@
 
 		function ChatInput({chatMessages, setChatMessages}){
 
+			// data and updater function for the vlaue entered into the <input> field.
 			const [inputData, setInputData] = React.useState(''); // '' is the initial value
 			function saveInputText(event){
 				// ``event.target` gives us the element that changes
 				setInputData(event.target.value);
 			}
 
-
+			/* add the new message entered into the 
+			<input> field, into the main chat message*/
 			function sendMessage(){
-				// `...` -> spread operator: copies and spreads the array
-				setChatMessages([
+				// NO INSTANTANEOUS STATE UPDATE; ONLY WHEN ALL CODE IS COMPLETED
+
+				const newChatMessages = [
 						...chatMessages,
 						{
 							message: inputData,
 							sender: 'user',
 							id: crypto.randomUUID()
 						}
-				]);
+				];
+				setChatMessages();
 
-				setInputData('');
+				
+				// add the chatbot response after user's message.
+				const response = Chatbot.getResponse(inputData);
+				setChatMessages([
+					...newChatMessages,
+					{
+						message: response,
+						sender: 'bot',
+						id: crypto.randomUUID()
+					}]);
+
+				setInputData(''); // clear the <input> field after hitting 'Send'
+					
 			}
 
 			return (
