@@ -22,9 +22,7 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-    function IncreaseCount(){
-
-      const [count, setCount] = React.useState(0);
+    function IncreaseCount({count, setCount}){
 
       function increaseCount(){
         setCount(count+1);
@@ -39,10 +37,18 @@
 
     function App(){
 
+      const [count, setCount] = React.useState(0);
+
+      
+      function resetCount(){
+        setCount(0)
+      }
+
       return (
         <>	
-          <IncreaseCount/>
-          <IncreaseCount/>
+          <IncreaseCount count={count} setCount={setCount}/>
+          <IncreaseCount count={count} setCount={setCount}/>
+          <button onClick={resetCount}>Reset</button>
         </>
 
       )
