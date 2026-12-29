@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!--                External Libraries               -->
+                    
+    <!-- Loads the react external library: React and ReactDOM(for building websites) -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!-- Loads 'babel' external library
+        'babel' is a js compiler: converts other lang. into js.
+        importance: we use jsx(js xml) when writing React code; jsx allows
+        us to write HTML directly in our js code; babel compiles jsx 
+        into js
+    -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+    function MessageInput({inputMessage, setInputMessage}){
+
+      function displayText(){
+        setInputMessage(event.target.value)
+      }
+
+      return (
+        <div>
+          <input type="text" placeholder="Type anything" onChange={displayText} />  
+        </div>
+      )
+    }
+
+    function App(){
+
+      const [inputMessage, setInputMessage] = React.useState('');
+      return (
+        <>
+          <MessageInput inputMessage={inputMessage} 
+          setInputMessage={setInputMessage}
+          />	
+
+          <p>Hello {inputMessage}</p>
+        </>
+
+      )
+    
+    }
+		// rendering the Clicked()
+		const container = document.querySelector('.js-container');
+		const root = ReactDOM.createRoot(container);
+		root.render(<App />);
+    </script>
+  </body>
+</html>
