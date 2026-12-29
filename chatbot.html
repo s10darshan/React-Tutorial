@@ -22,12 +22,13 @@
     -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-		// component name must follow PascalCase
 
 		function ChatInput({chatMessages, setChatMessages}){
 
-			// data and updater function for the vlaue entered into the <input> field.
+			// data and updater function for the value entered into the <input> field.
 			const [inputData, setInputData] = React.useState(''); // '' is the initial value
+			
+			
 			function saveInputText(event){
 				// ``event.target` gives us the element that changes
 				setInputData(event.target.value);
@@ -46,7 +47,6 @@
 							id: crypto.randomUUID()
 						}
 				];
-				setChatMessages();
 
 				
 				// add the chatbot response after user's message.
@@ -100,7 +100,7 @@
 
 		function ChatMessages({chatMessages}){
 			return (
-				// chatMessages.map() returns an array of mapped array.values
+				// chatMessages.map() returns an array of mapped array-values
 				// events must always be in camelCase--syntax: <event>(<event_handler>)
 				<>
 					{
