@@ -22,29 +22,28 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-    function MessageInput({inputMessage, setInputMessage}){
-
-      function displayText(){
-        setInputMessage(event.target.value)
-      }
+    function MessageInput({message, setMessage}){
 
       return (
         <div>
-          <input type="text" placeholder="Type anything" onChange={displayText} />  
+          <input type="text" placeholder="Type anything"
+              onChange={() => setMessage(event.target.value)}
+              value={message} />  
+
+          <button onClick={() => setMessage("")}>Reset</button>
         </div>
       )
     }
 
     function App(){
 
-      const [inputMessage, setInputMessage] = React.useState('');
+      const [message, setMessage] = React.useState('');
       return (
         <>
-          <MessageInput inputMessage={inputMessage} 
-          setInputMessage={setInputMessage}
+          <MessageInput message={message} 
+          setMessage={setMessage}
           />	
-
-          <p>Hello {inputMessage}</p>
+          <p>Hello {message}</p>
         </>
 
       )
