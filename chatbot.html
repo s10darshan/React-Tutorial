@@ -29,7 +29,7 @@
 			const [inputData, setInputData] = React.useState(''); // '' is the initial value
 			
 			
-			function saveInputText(event){
+			const saveInputText = (event) =>  {
 				// `event.target` gives us the element that changes
 				setInputData(event.target.value);
 			}
@@ -63,14 +63,19 @@
 					
 			}
 
+
 			return (
 				// `onChange` runs a function when the text inside the <input> changes
 				<>
 					<input
 						placeholder="Send a message to the chatbot"
 						size="80"
-						onChange={saveInputText}
+						onChange={(event) => setInputData(event.target.value)}
 						value={inputData}
+						onKeyDown={(event) => {
+							if (event.key === "Enter")
+								setInputData();
+						}}
 					/>
 					<button onClick={sendMessage}>Send</button>
 				</>
