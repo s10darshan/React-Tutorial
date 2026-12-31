@@ -36,7 +36,7 @@
 
 			/* add the new message entered into the 
 			<input> field, into the main chat message*/
-			function sendMessage(){
+			async function sendMessage(){
 				// NO INSTANTANEOUS STATE UPDATE; ONLY WHEN ALL CODE IS COMPLETED
 
 				const newChatMessages = [
@@ -50,7 +50,7 @@
 
 				
 				// add the chatbot response after user's message.
-				const response = Chatbot.getResponse(inputData);
+				const response = await Chatbot.getResponseAsync(inputData);
 				setChatMessages([
 					...newChatMessages,
 					{
@@ -74,7 +74,7 @@
 						value={inputData}
 						onKeyDown={(event) => {
 							if (event.key === "Enter")
-								setInputData();
+								sendMessage();
 							if (event.key === "Escape")
 								setInputData("");
 						}}
