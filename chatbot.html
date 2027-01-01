@@ -27,10 +27,13 @@
 
 			// data and updater function for the value entered into the <input> field.
 			const [inputData, setInputData] = React.useState(''); // '' is the initial value
+
+			// whether the bot is thinking; during this time no messages are allowed.
+			const [isThinking, setIsThinking] = React.useState(false);
 			
 			
 			const saveInputText = (event) =>  {
-				// `event.target` gives us the element that changes
+				// `event.target` gives us the element(input) that changes
 				setInputData(event.target.value);
 			}
 
@@ -38,6 +41,10 @@
 			<input> field, into the main chat message*/
 			async function sendMessage(){
 				// NO INSTANTANEOUS STATE UPDATE; ONLY WHEN ALL CODE IS COMPLETED
+
+				// don't send anything when input field is empty.
+				if (inputData === "" || isThinking)
+					return;
 
 				const newChatMessages = [
 						...chatMessages,
@@ -59,9 +66,19 @@
 						id: crypto.randomUUID()
 					}]);
 
+					// put at the end so that one cannot 
+					// send messages in the midst of chatbot response
+					setIsThinking(false);
+
 			}
 
 			function displayThinkingMessage(){
+				// don't send anything when input field is empty.
+				if (inputData === "" || isThinking)
+					return;
+
+				setIsThinking(true);
+
 				setChatMessages([
 					...chatMessages,
 					{
@@ -82,9 +99,9 @@
 						value={inputData}
 						onKeyDown={(event) => {
 							if (event.key === "Enter"){
+								displayThinkingMessage();
 								sendMessage();
 								setInputData("");
-								displayThinkingMessage();
 							}
 							if (event.key === "Escape")
 								setInputData("");
