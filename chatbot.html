@@ -59,10 +59,18 @@
 						id: crypto.randomUUID()
 					}]);
 
-				setInputData(''); // clear the <input> field after hitting 'Send'
-					
 			}
 
+			function displayThinkingMessage(){
+				setChatMessages([
+					...chatMessages,
+					{
+						message: 'Thinking...',
+						sender: 'bot',
+						id: crypto.randomUUID()
+					}
+				]);
+			}
 
 			return (
 				// `onChange` runs a function when the text inside the <input> changes
@@ -73,8 +81,11 @@
 						onChange={(event) => setInputData(event.target.value)}
 						value={inputData}
 						onKeyDown={(event) => {
-							if (event.key === "Enter")
+							if (event.key === "Enter"){
 								sendMessage();
+								setInputData("");
+								displayThinkingMessage();
+							}
 							if (event.key === "Escape")
 								setInputData("");
 						}}
