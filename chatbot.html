@@ -2,6 +2,41 @@
 <html>
   <head>
     <title>Chatbot</title>
+		<style>
+			#send-button{
+				background-color: rgb(64, 106, 246);
+				color: white;
+				border:none;
+				border-radius: 10px;
+				padding: 0.75rem 1.25rem; margin: 0.6rem;
+				font-size: 1rem;
+			}
+			
+			#send-button:hover{
+				background-color: rgb(60, 101, 236);
+				cursor: pointer;
+			}
+			
+			#chat-input{
+				font-size: 1rem;
+				padding: 0.75rem 1.25rem; margin: 0.6rem;
+				border-style:solid;
+				border-radius: 10px;
+				border-width: 1px;
+				flex-grow: 1;
+			}
+
+			#chat-input-container{
+				display: flex;
+				
+			}
+
+			#app-container{
+				max-width: 50%;
+				margin-left:auto; margin-right: auto;
+			}
+
+		</style>
   </head>
   <body>
     <div class="js-container"></div>
@@ -91,8 +126,9 @@
 
 			return (
 				// `onChange` runs a function when the text inside the <input> changes
-				<>
+				<div id="chat-input-container">
 					<input
+						id="chat-input"
 						placeholder="Send a message to the chatbot"
 						size="80"
 						onChange={(event) => setInputData(event.target.value)}
@@ -107,8 +143,13 @@
 								setInputData("");
 						}}
 					/>
-					<button onClick={sendMessage}>Send</button>
-				</>
+					<button 
+						onClick={sendMessage}
+						id="send-button"
+					>
+					Send
+					</button>
+				</div>
 			);
 		}
 
@@ -181,7 +222,7 @@
 			);
 
 			return (
-				<>
+				<div id="app-container">
 					<ChatInput 
 						chatMessages={chatMessages}
 						setChatMessages={setChatMessages}
@@ -190,7 +231,7 @@
 						chatMessages={chatMessages}
 						setChatMessages={setChatMessages}
 					/>
-				</>
+				</div>
 			);
 		}
 
