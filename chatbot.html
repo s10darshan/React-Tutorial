@@ -24,16 +24,19 @@
 				border-radius: 10px;
 				border-width: 1px;
 				flex-grow: 1;
+				box-sizing: border-box;
+				min-width: 0;
 			}
 
 			#chat-input-container{
 				display: flex;
-				
 			}
 
+			/* the whole of the content in the webpage */
 			#app-container{
-				max-width: 50%;
-				margin-left:auto; margin-right: auto;
+				width: 100%; /*takes the whole width of small screens*/
+				max-width: 600px; /*takes only 600px on wide screens*/
+				margin: 0 auto; /*0 -> top/bottom, auto -> left/right*/
 			}
 
 		</style>
@@ -130,7 +133,6 @@
 					<input
 						id="chat-input"
 						placeholder="Send a message to the chatbot"
-						size="80"
 						onChange={(event) => setInputData(event.target.value)}
 						value={inputData}
 						onKeyDown={(event) => {
