@@ -143,8 +143,33 @@
 		}
 
 		function ChatMessages({chatMessages}){
+
+			/* automatically saves an HTML element from the component.
+			creates a 'ref' which is a container with special React features */
+			const chatMessagesRef = React.useRef(null);
+
+			/* .useEffect(func, []) runs some code(func()) after the
+			 component is created or updated. the [] is called a 
+			 dependency array.	*/
+			React.useEffect(()=> {
+				const containerElem = chatMessagesRef.current;
+
+				if (containerElem){
+					// .scrollTop says how far from the top should we scroll
+					// .scrollHeight gives the total height of the element.
+					/* now this code scrolls the container all the way to the
+						bottom. */
+					containerElem.scrollTop = containerElem.scrollHeight;
+				}
+			}, [chatMessages]); // [] controls when useEffect() runs
+
+
 			return (
-				<>
+				// the div element is now saved inside the 'ref' because of the
+				// "ref" prop
+				<div 
+					id="chat-messages-container"
+					ref={chatMessagesRef}> 
 					{
 						chatMessages.map((chatMessage)=>{
 							return (
@@ -156,7 +181,7 @@
 							);
 						})
 					}
-				</>
+				</div>
 			);
 		
 		}
@@ -189,11 +214,11 @@
 
 			return (
 				<div id="app-container">
-					<ChatInput 
-						chatMessages={chatMessages}
-						setChatMessages={setChatMessages}
-					/>
 					<ChatMessages 
+					chatMessages={chatMessages}
+					setChatMessages={setChatMessages}
+					/>
+					<ChatInput 
 						chatMessages={chatMessages}
 						setChatMessages={setChatMessages}
 					/>

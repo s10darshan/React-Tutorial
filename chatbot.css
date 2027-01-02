@@ -8,6 +8,7 @@
 
 body{
     font-family: 'Anthropic Text';
+    margin: 0; padding: 0;
 }
 
 
@@ -44,6 +45,7 @@ body{
 
 #chat-input-container{
     display: flex;
+    margin-bottom:1rem;
 }
 
 #chat-message-user{
@@ -52,6 +54,13 @@ body{
     justify-content: end;
     /* Align items vert. */
     align-items: center; /*default = "stretch"*/
+}
+
+#chat-messages-container{
+    flex-grow: 1;
+    margin-top:2rem;
+    overflow:scroll;
+    scrollbar-width: none;
 }
 
 #chat-message-bot{
@@ -77,4 +86,7 @@ body{
     width: 100%; /*takes the whole width of small screens*/
     max-width: 600px; /*takes only 600px on wide screens*/
     margin: 0 auto; /*0 -> top/bottom, auto -> left/right*/
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
