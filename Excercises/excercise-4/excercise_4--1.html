@@ -9,7 +9,7 @@
         color: white;
         border:none;
         border-radius: 10px;
-        
+
       }
 
     </style>
@@ -34,8 +34,20 @@
     <script type="text/babel">
         
         function App(){
+
+          const [isButtonOn, setIsButtonOn] = React.useState(true);
+
           return (
-            <button id="on-button">ON</button>
+            <button 
+              id="on-button"
+              onClick={() => {
+                isButtonOn? setIsButtonOn(false) : setIsButtonOn(true);
+              }}
+              >
+            
+              {(isButtonOn)? "ON" : "OFF"}
+            
+              </button>
           )
         }
 
