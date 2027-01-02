@@ -2,62 +2,7 @@
 <html>
   <head>
     <title>Chatbot</title>
-		<style>
-			#send-button{
-				background-color: rgb(64, 106, 246);
-				color: white;
-				border:none;
-				border-radius: 10px;
-				padding: 0.75rem 1.25rem; margin: 0.6rem;
-				font-size: 1rem;
-			}
-			
-			#send-button:hover{
-				background-color: rgb(60, 101, 236);
-				cursor: pointer;
-			}
-			
-			#chat-input{
-				font-size: 1rem;
-				padding: 0.75rem 1.25rem; margin: 0.6rem;
-				border-style:solid;
-				border-radius: 10px;
-				border-width: 1px;
-				flex-grow: 1;
-				box-sizing: border-box;
-				min-width: 0;
-			}
-
-			#chat-input-container{
-				display: flex;
-			}
-
-			#chat-message-user{
-				display: flex;
-				justify-content: end;
-			}
-
-			#chat-message-bot{
-				align-items: left;
-			}
-
-			#message{
-				background-color: rgb(231, 226, 226);
-				color: black;
-				padding: 12px; margin: 10px;
-				border-radius: 10px;
-				width: 100%;
-				width: fit-content;
-				max-width: 50%;
-			}
-			/* the whole of the content in the webpage */
-			#app-container{
-				width: 100%; /*takes the whole width of small screens*/
-				max-width: 600px; /*takes only 600px on wide screens*/
-				margin: 0 auto; /*0 -> top/bottom, auto -> left/right*/
-			}
-
-		</style>
+		<link rel="stylesheet" href="chatbot.css">
   </head>
   <body>
     <div class="js-container"></div>
@@ -79,7 +24,7 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-		function ChatInput({chatMessages, setChatMessages}){
+		function ChatInput({chatMessages, setChatMessages}){5
 
 			// data and updater function for the value entered into the <input> field.
 			const [inputData, setInputData] = React.useState(''); // '' is the initial value
@@ -101,6 +46,8 @@
 				// don't send anything when input field is empty.
 				if (inputData === "" || isThinking)
 					return;
+
+					setInputData("");
 
 				const newChatMessages = [
 						...chatMessages,
@@ -167,8 +114,12 @@
 		function ChatMessage({sender, message}){ // this is called destructuring.
 			/* returns the message sent by user to the webpage */
 
-			const robotLogo = <img src="images/chatbot-purple-logo.avif" width="60"/>;
-			const userLogo = <img src="images/azure-users-icon.png" width="60" />;
+			const robotLogo = <img 
+												src="images/chatbot-purple-logo.avif" 
+												className="profile-image"/>;
+			const userLogo = <img 
+												src="images/azure-users-icon.png"  
+												className="profile-image"/>;
 			/*  `&&` is called the guard operator.
 				`userLogo` and `robotLogo` are always `true`. 
 				if cond_1 == `true` -> apply the second condition(the logo),
